@@ -96,4 +96,87 @@ router.get("/latest", verifyToken, async (req, res) => {
   }
 });
 
+/* 📅 Get All Health History (with optional date filter) */
+router.get("/history", verifyToken, async (req, res) => {
+  try {
+    const { from, to } = req.query;
+
+    const filters = { userId: req.user.userId };
+
+    if (from || to) {
+      filters.timestamp = {};
+      if (from) filters.timestamp.gte = new Date(from);
+      if (to) filters.timestamp.lte = new Date(to);
+    }
+
+    const history = await prisma.healthData.findMany({
+      where: filters,
+      orderBy: { timestamp: "desc" },
+    });
+
+    res.json({
+      total: history.length,
+      history,
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching health history" });
+  }
+});
+
+/* 🔍 Get Single Health Record by ID */
+router.get("/history/:id", verifyToken, async (req, res) => {
+  try {
+    const record = await prisma.healthData.findUnique({
+      where: { id: req.params.id },
+    });
+
+    if (!record) {
+      return res.status(404).json({ message: "Record not found" });
+    }
+
+    // Make sure user can only access their own records
+    if (record.userId !== req.user.userId) {
+      return res.status(403).json({ message: "Unauthorized" });
+    }
+
+    res.json(record);
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching record" });
+  }
+});
+
+
+/* 🤖 Get All AI Predictions */
+router.get("/predictions", verifyToken, async (req, res) => {
+  try {
+    const { from, to } = req.query;
+
+    const filters = { userId: req.user.userId };
+
+    if (from || to) {
+      filters.createdAt = {};
+      if (from) filters.createdAt.gte = new Date(from);
+      if (to) filters.createdAt.lte = new Date(to);
+    }
+
+    const predictions = await prisma.aiPrediction.findMany({
+      where: filters,
+      orderBy: { createdAt: "desc" },
+    });
+
+    res.json({
+      total: predictions.length,
+      predictions,
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching predictions" });
+  }
+});
+
 module.exports = router;

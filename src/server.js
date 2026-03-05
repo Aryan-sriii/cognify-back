@@ -9,6 +9,7 @@ app.use(express.json());
 
 app.use("/api/auth", require("./routes/auth.routes"));
 app.use("/api/health", require("./routes/health.routes"));
+app.use("/api/caregiver", require("./routes/caregiver.routes")); // 👈 this line
 
 const PORT = process.env.PORT || 5000;
 
