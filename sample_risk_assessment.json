@@ -1,0 +1,77 @@
+{
+  "user_id": "SAMPLE_001",
+  "stability_index": 0.04004690000080091,
+  "decline_probability": 0.5404403894966459,
+  "domain_risks": {
+    "Neuro": 0.9999999040657589,
+    "Cardio": 0.8855803953511301,
+    "Frailty": 1.0
+  },
+  "domain_drifts": {
+    "Neuro": 2.308514695467254,
+    "Cardio": 0.43357656908203573,
+    "Frailty": 83.36065021362128
+  },
+  "anomalies": [],
+  "domain_contributions": {
+    "Neuro": {
+      "reactionTimeMs": {
+        "drift": -7.998040892485939,
+        "weight": 0.3,
+        "contribution": 2.3994122677457814
+      },
+      "memoryScore": {
+        "drift": -0.7994234241555068,
+        "weight": 0.3,
+        "contribution": 0.23982702724665203
+      },
+      "gaitSpeedMs": {
+        "drift": -0.027975344441895655,
+        "weight": 0.35,
+        "contribution": 0.009791370554663479
+      },
+      "remSleepHours": {
+        "drift": -0.028806171201225243,
+        "weight": 0.2,
+        "contribution": 0.005761234240245049
+      }
+    },
+    "Cardio": {
+      "hrvSdnnMs": {
+        "drift": -0.6995588970780449,
+        "weight": 0.3,
+        "contribution": 0.20986766912341345
+      },
+      "heartRateAvg": {
+        "drift": -0.2998651467745762,
+        "weight": 0.2,
+        "contribution": 0.05997302935491525
+      },
+      "bloodOxygenAvg": {
+        "drift": -0.07989380949996344,
+        "weight": 0.15,
+        "contribution": 0.011984071424994516
+      }
+    },
+    "Frailty": {
+      "steps": {
+        "drift": -300.0008241129168,
+        "weight": 0.25,
+        "contribution": 75.0002060282292
+      },
+      "deepSleepHours": {
+        "drift": -0.04862597825097198,
+        "weight": 0.3,
+        "contribution": 0.014587793475291592
+      },
+      "gaitSpeedMs": {
+        "drift": -0.027975344441895655,
+        "weight": 0.35,
+        "contribution": 0.009791370554663479
+      }
+    }
+  },
+  "last_assessment_date": "2026-03-05 00:00:00",
+  "data_days": 365,
+  "features_used": 9
+}
