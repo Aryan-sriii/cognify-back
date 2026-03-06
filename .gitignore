@@ -1,42 +1,48 @@
+# -----------------------------
 # Python
+# -----------------------------
 __pycache__/
 *.py[cod]
-*.so
+*$py.class
 
 # Virtual environments
 venv/
 .env/
 .envrc
 
+# Python packaging
+build/
+dist/
+*.egg-info/
+
 # Logs
 *.log
 
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Build
-build/
-dist/
-
-# Python packaging
-*.egg-info/
-
-# Data files (optional)
+# -----------------------------
+# ML / Data
+# -----------------------------
 *.csv
 *.parquet
-
-# ML models (optional depending on project)
 *.pkl
 *.joblib
 
-# Temporary files
-*.tmp
-*.swp
+# Generated outputs
+sample_*.json
+*.txt
+
+# -----------------------------
+# Jupyter
+# -----------------------------
+.ipynb_checkpoints/
+
+# -----------------------------
+# IDE
+# -----------------------------
+.vscode/
+.idea/
+
+# -----------------------------
+# OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
